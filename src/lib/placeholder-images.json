@@ -29,6 +29,12 @@
       "description": "A placeholder image for the Letter of Intent page.",
       "imageUrl": "https://picsum.photos/seed/loi-page/1200/400",
       "imageHint": "business meeting"
+    },
+    {
+      "id": "about-us-background",
+      "description": "A modern office interior with a professional and collaborative atmosphere.",
+      "imageUrl": "https://picsum.photos/seed/office-interior/1920/1080",
+      "imageHint": "modern office"
     }
   ]
 }
