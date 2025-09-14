@@ -200,7 +200,7 @@ function AboutUsSection() {
                 muted: true,
                 playsInline: true,
                 className: "absolute top-0 left-0 w-full h-full object-cover -z-10",
-                src: "/background-video.mp4",
+                src: "/video.mp4",
                 children: "Your browser does not support the video tag."
             }, void 0, false, {
                 fileName: "[project]/src/components/sections/about-us.tsx",

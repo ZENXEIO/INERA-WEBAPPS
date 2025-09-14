@@ -16,7 +16,7 @@ export function AboutUsSection() {
         muted
         playsInline
         className="absolute top-0 left-0 w-full h-full object-cover -z-10"
-        src="/background-video.mp4"
+        src="/video.mp4"
       >
         Your browser does not support the video tag.
       </video>
