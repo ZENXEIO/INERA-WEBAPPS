@@ -40,7 +40,7 @@ export function AboutUsSection() {
             <CardContent className="p-8 md:p-12">
               <div className="text-left space-y-8 prose prose-lg dark:prose-invert max-w-none mx-auto text-slate-200">
                 <div>
-                  <h2 className="text-3xl font-bold font-headline text-white mb-4 tracking-tight">what is Inera Software all about</h2>
+                  <h2 className="text-3xl font-bold font-headline text-white mb-4 tracking-tight">What is Inera Software all about</h2>
                   <p className="text-base leading-relaxed">
                     INERA Software supercharges decision-making with one-click, AI-powered intelligence — turning complex data into instant, actionable insights so businesses can think faster, act smarter, and grow without limits.
                   </p>
