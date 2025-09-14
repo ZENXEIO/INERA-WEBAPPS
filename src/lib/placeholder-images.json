@@ -32,9 +32,9 @@
     },
     {
       "id": "about-us-background",
-      "description": "A modern office interior with a professional and collaborative atmosphere.",
-      "imageUrl": "https://picsum.photos/seed/new-office-vibe/1920/1080",
-      "imageHint": "modern office"
+      "description": "A futuristic and robotic-themed background representing cutting-edge technology.",
+      "imageUrl": "https://picsum.photos/seed/robotic-future/1920/1080",
+      "imageHint": "robotic futuristic"
     }
   ]
 }
