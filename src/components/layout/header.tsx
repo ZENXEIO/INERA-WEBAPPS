@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const navLinks = [
+  { name: 'Home', href: '/' },
   { name: 'About Us', href: '/about-us' },
   { name: 'Who We Are', href: '/#who-we-are' },
   { name: 'What We Do', href: '/#what-we-do' },
