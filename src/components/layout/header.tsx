@@ -29,7 +29,7 @@ export function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
           <Image src="/logo.png" alt="INERA Logo" width={24} height={24} />
-          <span className="font-bold font-headline">INERA</span>
+          <span className="font-bold font-headline">INERA SOFTWARE</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -77,7 +77,7 @@ export function Header() {
             <SheetContent side="left">
               <Link href="/" className="flex items-center space-x-2 mb-6">
                 <Image src="/logo.png" alt="INERA Logo" width={24} height={24} />
-                <span className="font-bold font-headline">INERA</span>
+                <span className="font-bold font-headline">INERA SOFTWARE</span>
               </Link>
               <nav className="flex flex-col space-y-4">
                 {navLinks.map((link) => (

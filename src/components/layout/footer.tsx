@@ -18,7 +18,7 @@ export function Footer() {
           <div className="flex flex-col items-center md:items-start gap-4">
             <Link href="/" className="flex items-center space-x-2">
               <Image src="/logo.png" alt="INERA Logo" width={32} height={32} />
-              <span className="text-xl font-bold">INERA</span>
+              <span className="text-xl font-bold">INERA SOFTWARE</span>
             </Link>
             <p className="text-center text-muted-foreground md:text-left max-w-xs">
               AI-powered analytics for the modern business landscape.
