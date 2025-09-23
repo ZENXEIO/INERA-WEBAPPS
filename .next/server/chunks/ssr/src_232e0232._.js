@@ -372,7 +372,7 @@ const navLinks = [
     },
     {
         name: 'What We Do',
-        href: '/what-we-do'
+        href: '/#what-we-do'
     },
     {
         name: 'Letter Of Intent',

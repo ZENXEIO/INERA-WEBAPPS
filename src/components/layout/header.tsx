@@ -13,7 +13,7 @@ import {
 const navLinks = [
   { name: 'About Us', href: '/about-us' },
   { name: 'Who We Are', href: '/#who-we-are' },
-  { name: 'What We Do', href: '/what-we-do' },
+  { name: 'What We Do', href: '/#what-we-do' },
   { name: 'Letter Of Intent', href: '/letter-of-intent' },
   { name: 'Careers', href: '/careers' },
 ];
