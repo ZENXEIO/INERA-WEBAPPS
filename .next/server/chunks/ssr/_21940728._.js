@@ -333,7 +333,9 @@ function InfoAccordion() {
                 type: "multiple",
                 defaultValue: [
                     'who-we-are',
-                    'what-we-do'
+                    'what-we-do',
+                    'mission',
+                    'vision'
                 ],
                 className: "w-full",
                 children: [

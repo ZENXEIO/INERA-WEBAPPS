@@ -10,7 +10,7 @@ export function InfoAccordion() {
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-        <Accordion type="multiple" defaultValue={['who-we-are', 'what-we-do']} className="w-full">
+        <Accordion type="multiple" defaultValue={['who-we-are', 'what-we-do', 'mission', 'vision']} className="w-full">
           <AccordionItem value="who-we-are" id="who-we-are" className="scroll-mt-24 border-b">
             <AccordionTrigger className="text-2xl md:text-3xl font-bold font-headline tracking-tight text-foreground hover:no-underline">
               Who We Are
