@@ -27,7 +27,7 @@ export function InfoAccordion() {
               <ChevronDown className="h-6 w-6 shrink-0 transition-transform duration-200" />
             </AccordionTrigger>
             <AccordionContent className="pt-4 text-lg text-muted-foreground leading-relaxed">
-             Our vision is to become the Top leading autonomous BI operating system, providing instant AI-powered intelligence and making insights universally accessible.
+             Our vision is to become the leading autonomous BI operating system, providing instant AI-powered intelligence and making insights universally accessible.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="who-we-are" id="who-we-are" className="scroll-mt-24 border-b">
