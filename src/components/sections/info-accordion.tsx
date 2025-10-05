@@ -18,7 +18,7 @@ export function InfoAccordion() {
             </AccordionTrigger>
             <AccordionContent className="pt-4 text-lg text-muted-foreground leading-relaxed space-y-4">
               <p>
-                At INERA Software, our vision is to become the top leading autonomous BI operating system—delivering instant AI-powered intelligence and making insights universally accessible.
+                INERA Software is pioneering the future of business intelligence with a vision to create the world's leading autonomous BI operating system. Our goal is to democratize data by delivering instant, AI-powered insights that are accessible to everyone.
               </p>
               <p>
                 We help organizations transform data into actionable insights through Smart BI and Agentic AI solutions, enabling smarter decisions and sustainable growth. But our impact goes beyond technology—we are built for the future, connecting students, companies, and communities to unlock opportunities, foster innovation, and create lasting success.

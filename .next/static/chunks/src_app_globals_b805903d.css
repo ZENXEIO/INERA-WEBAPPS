@@ -2535,10 +2535,6 @@ body {
   border-bottom-width: 2px;
 }
 
-.data-\[state\=active\]\:border-foreground[data-state="active"] {
-  border-color: hsl(var(--foreground));
-}
-
 .data-\[state\=active\]\:border-primary[data-state="active"] {
   border-color: hsl(var(--primary));
 }
