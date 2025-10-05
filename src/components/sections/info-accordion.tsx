@@ -18,7 +18,7 @@ export function InfoAccordion() {
               <ChevronDown className="h-6 w-6 shrink-0 transition-transform duration-200" />
             </AccordionTrigger>
             <AccordionContent className="pt-4 text-lg text-muted-foreground leading-relaxed">
-              To empower every business with intelligent and fully automated decision-making.
+              Our mission is to empower every business with intelligent and fully automated decision-making.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="vision" id="vision" className="scroll-mt-24 border-b">
