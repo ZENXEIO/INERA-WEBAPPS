@@ -14,7 +14,7 @@ export function InfoAccordion() {
         <Accordion type="multiple" defaultValue={['mission', 'vision', 'who-we-are', 'what-we-do']} className="w-full">
           <AccordionItem value="mission" id="mission" className="scroll-mt-24 border-b">
             <AccordionTrigger className="text-2xl md:text-3xl font-bold font-headline tracking-tight text-foreground hover:no-underline">
-              Our Mission
+              Mission
               <ChevronDown className="h-6 w-6 shrink-0 transition-transform duration-200" />
             </AccordionTrigger>
             <AccordionContent className="pt-4 text-lg text-muted-foreground leading-relaxed">
@@ -23,7 +23,7 @@ export function InfoAccordion() {
           </AccordionItem>
           <AccordionItem value="vision" id="vision" className="scroll-mt-24 border-b">
             <AccordionTrigger className="text-2xl md:text-3xl font-bold font-headline tracking-tight text-foreground hover:no-underline">
-              Our Vision
+              Vision
               <ChevronDown className="h-6 w-6 shrink-0 transition-transform duration-200" />
             </AccordionTrigger>
             <AccordionContent className="pt-4 text-lg text-muted-foreground leading-relaxed">
