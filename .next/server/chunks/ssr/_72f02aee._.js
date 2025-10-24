@@ -175,68 +175,25 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 ;
 ;
 ;
-const LOCKOUT_DURATION = 42 * 60 * 60 * 1000; // 42 hours in milliseconds
-const MAX_ATTEMPTS = 3;
-const LOCKOUT_KEY = 'video_lockout';
-const ATTEMPTS_KEY = 'video_attempts';
 function VideoSection() {
     const [isAuthenticated, setIsAuthenticated] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [password, setPassword] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
     const [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
-    const [attempts, setAttempts] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
-    const [isLocked, setIsLocked] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [lockoutTime, setLockoutTime] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        // This effect runs only on the client
-        const savedAttempts = parseInt(localStorage.getItem(ATTEMPTS_KEY) || '0', 10);
-        setAttempts(savedAttempts);
-        const lockoutTimestamp = localStorage.getItem(LOCKOUT_KEY);
-        if (lockoutTimestamp) {
-            const remainingTime = parseInt(lockoutTimestamp, 10) - Date.now();
-            if (remainingTime > 0) {
-                setIsLocked(true);
-                setLockoutTime(remainingTime);
-            } else {
-                localStorage.removeItem(LOCKOUT_KEY);
-                localStorage.removeItem(ATTEMPTS_KEY);
-            }
-        }
-    }, []);
     const correctPassword = ("TURBOPACK compile-time value", "S");
     const englishVideoUrl = "https://drive.google.com/file/d/1Tzcr4MD2v1BVPd1R5wRdvkCcK4KVmEhQ/view?usp=sharing";
     const hindiVideoUrl = "https://drive.google.com/file/d/18Vvk-PZoGbwOya71bluTHNcaCVFICCse/view?usp=sharing";
     const handlePasswordSubmit = (e)=>{
         e.preventDefault();
-        if (isLocked) {
-            setError('This feature is temporarily locked.');
-            return;
-        }
         if (password === correctPassword) {
             setIsAuthenticated(true);
             setError('');
-            localStorage.removeItem(ATTEMPTS_KEY);
         } else {
-            const newAttempts = attempts + 1;
-            setAttempts(newAttempts);
-            localStorage.setItem(ATTEMPTS_KEY, newAttempts.toString());
             setError('Incorrect password. Please try again.');
-            if (newAttempts >= MAX_ATTEMPTS) {
-                const lockoutEndTime = Date.now() + LOCKOUT_DURATION;
-                localStorage.setItem(LOCKOUT_KEY, lockoutEndTime.toString());
-                setIsLocked(true);
-                setLockoutTime(LOCKOUT_DURATION);
-                setError('Too many failed attempts. This feature is locked for 42 hours.');
-            }
         }
     };
     const handleLanguageSelect = (language)=>{
         const url = language === 'english' ? englishVideoUrl : hindiVideoUrl;
         window.open(url, '_blank', 'noopener,noreferrer');
-    };
-    const formatTime = (ms)=>{
-        if (ms <= 0) return '0 hours';
-        const hours = Math.ceil(ms / (1000 * 60 * 60));
-        return `${hours} hour${hours > 1 ? 's' : ''}`;
     };
     const renderAuthentication = ()=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "w-full bg-secondary/50 p-8 rounded-lg shadow-inner flex flex-col items-center justify-center border",
@@ -245,7 +202,7 @@ function VideoSection() {
                     className: "w-12 h-12 text-primary mb-4"
                 }, void 0, false, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 84,
+                    lineNumber: 35,
                     columnNumber: 7
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -253,36 +210,10 @@ function VideoSection() {
                     children: "This content is protected"
                 }, void 0, false, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 85,
+                    lineNumber: 36,
                     columnNumber: 7
                 }, this),
-                isLocked && lockoutTime ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Alert"], {
-                    variant: "destructive",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$alert$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertCircle$3e$__["AlertCircle"], {
-                            className: "h-4 w-4"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 89,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AlertDescription"], {
-                            children: [
-                                "Too many failed attempts. Please try again in ",
-                                formatTime(lockoutTime),
-                                "."
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 90,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 88,
-                    columnNumber: 9
-                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                     onSubmit: handlePasswordSubmit,
                     className: "w-full max-w-sm flex flex-col gap-4",
                     children: [
@@ -291,23 +222,21 @@ function VideoSection() {
                             value: password,
                             onChange: (e)=>setPassword(e.target.value),
                             placeholder: "Enter password",
-                            className: "text-center",
-                            disabled: isLocked
+                            className: "text-center"
                         }, void 0, false, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 96,
-                            columnNumber: 11
+                            lineNumber: 39,
+                            columnNumber: 9
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
                             type: "submit",
-                            disabled: isLocked,
                             children: "Unlock Video"
                         }, void 0, false, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 104,
-                            columnNumber: 11
+                            lineNumber: 46,
+                            columnNumber: 9
                         }, this),
-                        error && !isLocked && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Alert"], {
+                        error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Alert"], {
                             variant: "destructive",
                             className: "border-red-500/50 text-red-500 dark:border-red-500/50 dark:text-red-500",
                             children: [
@@ -315,37 +244,32 @@ function VideoSection() {
                                     className: "h-4 w-4 text-red-500 dark:text-red-500"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/sections/video.tsx",
-                                    lineNumber: 107,
-                                    columnNumber: 16
+                                    lineNumber: 49,
+                                    columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$alert$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AlertDescription"], {
-                                    children: [
-                                        error,
-                                        " (",
-                                        MAX_ATTEMPTS - attempts,
-                                        " attempts remaining)"
-                                    ]
-                                }, void 0, true, {
+                                    children: error
+                                }, void 0, false, {
                                     fileName: "[project]/src/components/sections/video.tsx",
-                                    lineNumber: 108,
-                                    columnNumber: 15
+                                    lineNumber: 50,
+                                    columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 106,
-                            columnNumber: 13
+                            lineNumber: 48,
+                            columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 95,
-                    columnNumber: 9
+                    lineNumber: 38,
+                    columnNumber: 7
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/sections/video.tsx",
-            lineNumber: 83,
+            lineNumber: 34,
             columnNumber: 5
         }, this);
     const renderLanguageSelection = ()=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -356,7 +280,7 @@ function VideoSection() {
                     children: "Select a language"
                 }, void 0, false, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 118,
+                    lineNumber: 59,
                     columnNumber: 7
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -367,7 +291,7 @@ function VideoSection() {
                             children: "English"
                         }, void 0, false, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 120,
+                            lineNumber: 61,
                             columnNumber: 9
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -375,19 +299,19 @@ function VideoSection() {
                             children: "Hindi"
                         }, void 0, false, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 121,
+                            lineNumber: 62,
                             columnNumber: 9
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 119,
+                    lineNumber: 60,
                     columnNumber: 7
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/sections/video.tsx",
-            lineNumber: 117,
+            lineNumber: 58,
             columnNumber: 5
         }, this);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -404,7 +328,7 @@ function VideoSection() {
                             children: "Defining the Future of Business Intelligence"
                         }, void 0, false, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 130,
+                            lineNumber: 71,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -412,13 +336,13 @@ function VideoSection() {
                             children: "See how INERA is empowering businesses to navigate market complexity with confidence."
                         }, void 0, false, {
                             fileName: "[project]/src/components/sections/video.tsx",
-                            lineNumber: 133,
+                            lineNumber: 74,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 129,
+                    lineNumber: 70,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -426,18 +350,18 @@ function VideoSection() {
                     children: !isAuthenticated ? renderAuthentication() : renderLanguageSelection()
                 }, void 0, false, {
                     fileName: "[project]/src/components/sections/video.tsx",
-                    lineNumber: 137,
+                    lineNumber: 78,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/sections/video.tsx",
-            lineNumber: 128,
+            lineNumber: 69,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/sections/video.tsx",
-        lineNumber: 127,
+        lineNumber: 68,
         columnNumber: 5
     }, this);
 }
