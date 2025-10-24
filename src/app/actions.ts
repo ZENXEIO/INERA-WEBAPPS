@@ -83,3 +83,19 @@ export async function submitApplication(values: unknown) {
     return { success: false, error: 'An unexpected error occurred. Please try again.' };
   }
 }
+
+export async function verifyPassword(type: 'video' | 'prototype', passwordAttempt: string) {
+  let correctPassword;
+  if (type === 'video') {
+    correctPassword = process.env.VIDEO_PASSWORD;
+  } else if (type === 'prototype') {
+    correctPassword = process.env.PROTOTYPE_PASSWORD;
+  }
+
+  if (!correctPassword) {
+    console.error(`Password for ${type} is not set in environment variables.`);
+    return false;
+  }
+
+  return passwordAttempt === correctPassword;
+}

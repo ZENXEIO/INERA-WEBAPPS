@@ -8,6 +8,7 @@ import { ArrowRight, Lock, AlertCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { verifyPassword } from '@/app/actions';
 
 const LOCKOUT_DURATION = 42 * 60 * 60 * 1000; // 42 hours in milliseconds
 const MAX_ATTEMPTS = 3;
@@ -20,6 +21,7 @@ export function PrototypeSection() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const [attempts, setAttempts] = useState(0);
   const [isLocked, setIsLocked] = useState(false);
   const [lockoutTime, setLockoutTime] = useState<number | null>(null);
@@ -42,18 +44,20 @@ export function PrototypeSection() {
     }
   }, []);
 
-
-  const correctPassword = process.env.NEXT_PUBLIC_PROTOTYPE_PASSWORD;
   const prototypeLink = "https://inera-the-prototype.vercel.app/";
 
-  const handlePasswordSubmit = (e: React.FormEvent) => {
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
      if (isLocked) {
       setError('This feature is temporarily locked.');
       return;
     }
 
-    if (password === correctPassword) {
+    setIsLoading(true);
+    const isCorrect = await verifyPassword('prototype', password);
+    setIsLoading(false);
+
+    if (isCorrect) {
       setIsAuthenticated(true);
       setError('');
       localStorage.removeItem(ATTEMPTS_KEY);
@@ -119,9 +123,11 @@ export function PrototypeSection() {
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Enter password"
                             className="text-center"
-                            disabled={isLocked}
+                            disabled={isLocked || isLoading}
                           />
-                          <Button type="submit" disabled={isLocked}>Unlock Demo</Button>
+                          <Button type="submit" disabled={isLocked || isLoading}>
+                            {isLoading ? 'Verifying...' : 'Unlock Demo'}
+                          </Button>
                           {error && !isLocked && (
                           <Alert variant="destructive" className="border-red-500/50 text-red-500 dark:border-red-500/50 dark:text-red-500">
                               <AlertCircle className="h-4 w-4 text-red-500 dark:text-red-500" />

@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Lock, AlertCircle } from 'lucide-react';
+import { verifyPassword } from '@/app/actions';
 
 const LOCKOUT_DURATION = 42 * 60 * 60 * 1000; // 42 hours in milliseconds
 const MAX_ATTEMPTS = 3;
@@ -15,6 +16,7 @@ export function VideoSection() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const [attempts, setAttempts] = useState(0);
   const [isLocked, setIsLocked] = useState(false);
   const [lockoutTime, setLockoutTime] = useState<number | null>(null);
@@ -37,18 +39,21 @@ export function VideoSection() {
     }
   }, []);
 
-  const correctPassword = process.env.NEXT_PUBLIC_VIDEO_PASSWORD;
   const englishVideoUrl = "https://drive.google.com/file/d/1Tzcr4MD2v1BVPd1R5wRdvkCcK4KVmEhQ/view?usp=sharing";
   const hindiVideoUrl = "https://drive.google.com/file/d/18Vvk-PZoGbwOya71bluTHNcaCVFICCse/view?usp=sharing";
 
-  const handlePasswordSubmit = (e: React.FormEvent) => {
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isLocked) {
       setError('This feature is temporarily locked.');
       return;
     }
 
-    if (password === correctPassword) {
+    setIsLoading(true);
+    const isCorrect = await verifyPassword('video', password);
+    setIsLoading(false);
+
+    if (isCorrect) {
       setIsAuthenticated(true);
       setError('');
       localStorage.removeItem(ATTEMPTS_KEY);
@@ -99,9 +104,11 @@ export function VideoSection() {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter password"
             className="text-center"
-            disabled={isLocked}
+            disabled={isLocked || isLoading}
           />
-          <Button type="submit" disabled={isLocked}>Unlock Video</Button>
+          <Button type="submit" disabled={isLocked || isLoading}>
+            {isLoading ? 'Verifying...' : 'Unlock Video'}
+          </Button>
           {error && !isLocked && (
             <Alert variant="destructive" className="border-red-500/50 text-red-500 dark:border-red-500/50 dark:text-red-500">
               <AlertCircle className="h-4 w-4 text-red-500 dark:text-red-500" />
