@@ -46,7 +46,7 @@ To get started with development, follow these steps:
     npm run dev
     ```
 
-This will start the development server, typically on `http://localhost:9002`.
+
 
 ## Pushing Changes to GitHub
 
