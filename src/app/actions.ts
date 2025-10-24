@@ -4,6 +4,11 @@ import { heroImageSuggestion } from '@/ai/flows/hero-image-suggestion';
 import { z } from 'zod';
 import nodemailer from 'nodemailer';
 
+// Store environment variables in constants at the module level
+const VIDEO_PASSWORD = process.env.VIDEO_PASSWORD;
+const PROTOTYPE_PASSWORD = process.env.PROTOTYPE_PASSWORD;
+
+
 interface SuggestionInput {
   companyBrand: string;
   homepageElements: string;
@@ -86,13 +91,15 @@ export async function submitApplication(values: unknown) {
 
 export async function verifyPassword(type: 'video' | 'prototype', passwordAttempt: string) {
   let correctPassword;
+
   if (type === 'video') {
-    correctPassword = process.env.VIDEO_PASSWORD;
+    correctPassword = VIDEO_PASSWORD;
   } else if (type === 'prototype') {
-    correctPassword = process.env.PROTOTYPE_PASSWORD;
+    correctPassword = PROTOTYPE_PASSWORD;
   }
 
   if (!correctPassword) {
+    // This will now log on the Vercel server, helping debug if the variables aren't set
     console.error(`Password for ${type} is not set in environment variables.`);
     return false;
   }

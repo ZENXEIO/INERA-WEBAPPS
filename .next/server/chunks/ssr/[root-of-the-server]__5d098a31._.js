@@ -324,6 +324,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 ;
 ;
 ;
+// Store environment variables in constants at the module level
+const VIDEO_PASSWORD = process.env.VIDEO_PASSWORD;
+const PROTOTYPE_PASSWORD = process.env.PROTOTYPE_PASSWORD;
 async function getHeroSuggestion({ companyBrand, homepageElements }) {
     try {
         const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$ai$2f$flows$2f$hero$2d$image$2d$suggestion$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["heroImageSuggestion"])({
@@ -426,11 +429,12 @@ async function submitApplication(values) {
 async function verifyPassword(type, passwordAttempt) {
     let correctPassword;
     if (type === 'video') {
-        correctPassword = process.env.VIDEO_PASSWORD;
+        correctPassword = VIDEO_PASSWORD;
     } else if (type === 'prototype') {
-        correctPassword = process.env.PROTOTYPE_PASSWORD;
+        correctPassword = PROTOTYPE_PASSWORD;
     }
     if (!correctPassword) {
+        // This will now log on the Vercel server, helping debug if the variables aren't set
         console.error(`Password for ${type} is not set in environment variables.`);
         return false;
     }
